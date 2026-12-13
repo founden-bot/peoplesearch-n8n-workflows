@@ -1,0 +1,72 @@
+{
+  "name": "PeopleSearch.im: AI Agent MCP B2B Prospecting",
+  "nodes": [
+    {
+      "id": "chat_trigger",
+      "name": "When Chat Message Received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ai_agent",
+      "name": "B2B Prospecting AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a B2B lead researcher. Call people_search first (free) to confirm matches, then find_people or find_work_email for live-verified work emails."
+        }
+      }
+    },
+    {
+      "id": "mcp_tool",
+      "name": "PeopleSearch.im Remote MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        620,
+        520
+      ],
+      "parameters": {
+        "sseEndpoint": "https://peoplesearch.im/api/mcp",
+        "authentication": "bearerAuth"
+      }
+    }
+  ],
+  "connections": {
+    "When Chat Message Received": {
+      "main": [
+        [
+          {
+            "node": "B2B Prospecting AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PeopleSearch.im Remote MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "B2B Prospecting AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

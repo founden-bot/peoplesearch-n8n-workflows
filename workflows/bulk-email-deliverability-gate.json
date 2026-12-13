@@ -1,0 +1,114 @@
+{
+  "name": "PeopleSearch.im: Bulk Email Deliverability Gate",
+  "nodes": [
+    {
+      "id": "webhook_in",
+      "name": "Webhook (Email List)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "peoplesearch-verify-batch",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "split_emails",
+      "name": "Split Out Emails",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "fieldToSplitOut": "body.emails"
+      }
+    },
+    {
+      "id": "verify_http",
+      "name": "PeopleSearch Live SMTP Verify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://peoplesearch.im/api/v1/tools",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tool: 'email-verifier', input: { email: $json['body.emails'] || $json.email } }) }}"
+      }
+    },
+    {
+      "id": "if_deliverable",
+      "name": "Is Deliverable?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        940,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.result.verdict }}",
+              "operation": "equals",
+              "value2": "deliverable"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook (Email List)": {
+      "main": [
+        [
+          {
+            "node": "Split Out Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Emails": {
+      "main": [
+        [
+          {
+            "node": "PeopleSearch Live SMTP Verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PeopleSearch Live SMTP Verify": {
+      "main": [
+        [
+          {
+            "node": "Is Deliverable?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
