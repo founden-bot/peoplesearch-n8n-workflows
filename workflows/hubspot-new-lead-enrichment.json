@@ -1,0 +1,62 @@
+{
+  "name": "PeopleSearch.im - HubSpot New Lead Domain & Email Enrichment",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "HubSpot New Contact",
+      "type": "n8n-nodes-base.hubspotTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "eventsUi": {
+          "eventValues": [
+            {
+              "name": "contact.creation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "PeopleSearch Company Intel (1 cr)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "url": "=https://peoplesearch.im/api/v1/tools/company-intel?domain={{ $json.properties.email.split('@')[1] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.PEOPLESEARCH_API_KEY }}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "HubSpot New Contact": {
+      "main": [
+        [
+          {
+            "node": "PeopleSearch Company Intel (1 cr)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "notes": "Prepaid API credit packs ($19-$299, never expire): https://peoplesearch.im/pricing"
+  }
+}
