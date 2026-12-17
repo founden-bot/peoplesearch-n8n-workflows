@@ -1,6 +1,6 @@
 # PeopleSearch.im n8n Workflow Templates
 
-5 importable, schema-validated n8n JSON workflow templates for automated B2B lead generation, Google Sheets enrichment, CRM account research, bulk SMTP email verification, and AI Agent MCP tool execution. Works on both **n8n Cloud** (zero community nodes required via HTTP Request / MCP Client) and **self-hosted n8n** (`n8n-nodes-peoplesearch`).
+6 importable, schema-validated n8n JSON workflow templates for automated B2B lead generation, Google Sheets enrichment, CRM account research, bulk SMTP email verification, and AI Agent MCP tool execution. Works on both **n8n Cloud** (zero community nodes required via HTTP Request / MCP Client) and **self-hosted n8n** (`n8n-nodes-peoplesearch`).
 
 ## Included Templates (`workflows/`)
 
@@ -8,6 +8,7 @@
 2. `workflows/lead-list-google-sheets.json`: Plain-English ICP query -> unlock full B2B profiles + verified work emails -> append to Google Sheets.
 3. `workflows/account-research-google-sheets.json`: Target company list -> find CEOs/Founders/Department Heads with verified emails -> enrich account research tracker.
 4. `workflows/bulk-email-deliverability-gate.json`: Webhook receives a batch of emails -> live SMTP verification via `/api/v1/tools` (`email-verifier`) -> routes `deliverable` vs `undeliverable` contacts.
+6. `workflows/domain-intel-google-sheets.json`: Read a Google Sheet of company domains -> enrich every row with live 24/7 public-web company intel (contacts, tech stack, WHOIS age, MX/SPF/DMARC, open ATS jobs) at 1 credit/domain.
 5. `workflows/ai-agent-mcp-prospecting.json`: n8n AI Agent wired via MCP Client Tool node directly to `https://peoplesearch.im/api/mcp` for conversational B2B prospecting.
 
 ## How to Import into n8n
