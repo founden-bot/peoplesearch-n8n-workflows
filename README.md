@@ -1,6 +1,6 @@
 # PeopleSearch.im n8n Workflow Templates
 
-6 importable, schema-validated n8n JSON workflow templates for automated B2B lead generation, Google Sheets enrichment, CRM account research, bulk SMTP email verification, and AI Agent MCP tool execution. Works on both **n8n Cloud** (zero community nodes required via HTTP Request / MCP Client) and **self-hosted n8n** (`n8n-nodes-peoplesearch`).
+6 importable, schema-validated n8n JSON workflow templates for automated B2B lead generation, Google Sheets enrichment, CRM account research, bulk SMTP email verification, and AI Agent MCP tool execution. Works natively on **n8n Cloud** (via the **Verified n8n Cloud community node** `n8n-nodes-peoplesearch@0.2.3`, or zero-node HTTP Request / MCP Client) and **self-hosted n8n**. Pay-as-you-go credit packs start at **$5 for 100 credits** (never expire, no subscription) with automatic credit refund on unfound emails.
 
 ## Included Templates (`workflows/`)
 
