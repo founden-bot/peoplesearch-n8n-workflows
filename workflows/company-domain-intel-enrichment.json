@@ -77,6 +77,6 @@
   },
   "meta": {
     "templateCredsSetupCompleted": false,
-    "notes": "Requires PEOPLESEARCH_API_KEY (prepaid credit packs $19-$299 at https://peoplesearch.im/pricing; credits never expire)."
+    "notes": "Requires PEOPLESEARCH_API_KEY (prepaid credit packs $19-$299 at https://peoplesearch.im/pricing; credits are valid for 12 months)."
   }
 }

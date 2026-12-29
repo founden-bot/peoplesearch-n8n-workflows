@@ -7,7 +7,7 @@
   ],
   "rules": [
     "Works natively on n8n Cloud via the Verified n8n Cloud community node n8n-nodes-peoplesearch@0.2.3 or standard HTTP Request / MCP Client nodes.",
-    "Pay-as-you-go credit packs start at $5 for 100 credits (never expire, no subscription) with automatic credit refund on unfound emails.",
+    "Pay-as-you-go credit packs start at $5 for 100 credits (valid for 12 months, no subscription) with automatic credit refund on unfound emails.",
     "Get an API key (10 free credits) at https://peoplesearch.im/developers."
   ]
 }

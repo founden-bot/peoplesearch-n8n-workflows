@@ -1,6 +1,6 @@
 # PeopleSearch.im n8n Workflow Templates
 
-6 importable, schema-validated n8n JSON workflow templates for automated B2B lead generation, Google Sheets enrichment, CRM account research, bulk SMTP email verification, and AI Agent MCP tool execution. Works natively on **n8n Cloud** (via the **Verified n8n Cloud community node** `n8n-nodes-peoplesearch@0.2.3`, or zero-node HTTP Request / MCP Client) and **self-hosted n8n**. Pay-as-you-go credit packs start at **$5 for 100 credits** (never expire, no subscription) with automatic credit refund on unfound emails.
+6 importable, schema-validated n8n JSON workflow templates for automated B2B lead generation, Google Sheets enrichment, CRM account research, bulk SMTP email verification, and AI Agent MCP tool execution. Works natively on **n8n Cloud** (via the **Verified n8n Cloud community node** `n8n-nodes-peoplesearch@0.2.3`, or zero-node HTTP Request / MCP Client) and **self-hosted n8n**. Pay-as-you-go credit packs start at **$5 for 100 credits** (valid for 12 months, no subscription) with automatic credit refund on unfound emails.
 
 ## Included Templates (`workflows/`)
 
@@ -21,7 +21,7 @@
 ## API Keys and Prepaid Stripe Credit Packs
 
 1. Get an API key (`sk_sift_...`) at [peoplesearch.im/developers](https://peoplesearch.im/developers) (10 free credits included; preview search works keyless).
-2. Top up with one-time prepaid Stripe credit packs at [peoplesearch.im/pricing](https://peoplesearch.im/pricing) (credits never expire, zero seat fees, no required subscription):
+2. Top up with one-time prepaid Stripe credit packs at [peoplesearch.im/pricing](https://peoplesearch.im/pricing) (credits are valid for 12 months from purchase, zero seat fees, no required subscription):
 
 | Pack | Price (One-Time) | Credits | Cost / Credit | Typical Output |
 | :--- | :--- | :--- | :--- | :--- |
@@ -39,4 +39,4 @@ Use the same PeopleSearch.im API key and shared credit balance ($0 seat fees) ac
 - **Claude (Claude.ai, Desktop, Claude Code):** [Claude MCP & Official Plugin Guide](https://peoplesearch.im/mcp/claude)
 - **Perplexity (Desktop, Comet, Sonar workflows):** [Perplexity MCP Prospecting Guide](https://peoplesearch.im/mcp/perplexity)
 - **Gemini CLI:** Official Gemini CLI Extensions Gallery (`gemini extensions install https://github.com/founden-bot/peoplesearch-mcp`)
-- **Pricing:** 10 free credits on signup, Monthly Rollover Plans from $19/mo (unused credits roll over, cancel anytime), or non-expiring packs from $5 at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
+- **Pricing:** 10 free credits on signup, Monthly Rollover Plans from $19/mo (unused credits roll over, cancel anytime), or one-time packs from $5, valid for 12 months, at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
